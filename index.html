@@ -73,6 +73,11 @@ header.top nav a:hover{color:var(--accent);text-decoration:none}
 .pt{fill:var(--accent)}
 .bar{fill:var(--accent);opacity:.45}
 .bar.hi{opacity:1}
+.fit{fill:none;stroke:#B5487A;stroke-width:3;stroke-dasharray:9 6}
+.hm{fill:var(--accent)}
+.hv{fill:var(--text);font-size:22px;font-weight:700;font-family:var(--font)}
+.hn{fill:var(--muted);font-size:17px;font-family:var(--font)}
+.hv.on,.hn.on{fill:var(--bg)}
 
 h3.small{font-size:16px;margin:28px 0 10px}
 .method{padding-left:20px;margin:0}
@@ -127,7 +132,7 @@ footer{margin-top:56px;padding-top:16px;border-top:1px solid var(--border);font-
 <div class="wrap">
   <header class="top">
     <a class="brand" href="#">Huy Phan</a>
-    <nav aria-label="Primary"><a href="#project">Project</a><a href="#resume">Resume</a><a href="#contact">Contact</a></nav>
+    <nav aria-label="Primary"><a href="#project">Project</a><a href="#excel">Excel</a><a href="#resume">Resume</a><a href="#contact">Contact</a></nav>
   </header>
 
   <div class="intro">
@@ -263,6 +268,147 @@ footer{margin-top:56px;padding-top:16px;border-top:1px solid var(--border);font-
     </ul>
   </section>
 
+  <section id="excel">
+    <h2>Excel Analysis</h2>
+    <div class="project-head">
+      <h3>Same Motorcycle Data, Rebuilt in Excel</h3>
+      <a href="Motorcycle_Depreciation_Excel.xlsx" download>Download the workbook (.xlsx) →</a>
+    </div>
+    <ul class="tags"><li>Excel</li><li>AVERAGEIFS / COUNTIFS</li><li>LOGEST</li><li>INDEX / MATCH</li><li>Conditional formatting</li><li>Data validation</li></ul>
+    <p>I rebuilt the motorcycle project in Excel using the same <a href="https://www.kaggle.com/datasets/nehalbirla/motorcycle-dataset" target="_blank" rel="noopener">Kaggle file</a>. All the calculations are formulas, so the workbook updates if the data changes. The age and brand numbers match my SQL results, which was a useful check that both versions are correct. Then I used Excel to answer two questions the SQL version didn’t: <strong>is there one yearly depreciation rate, and does mileage still matter once you compare bikes of the same age?</strong></p>
+
+    <h3 class="small">Key findings</h3>
+    <ul class="findings">
+      <li>An exponential curve fitted with <code>LOGEST</code> shows bikes lose about <strong>9% of their remaining value each year</strong> and are worth half their new price after about <strong>7.6 years</strong>. The curve fits the yearly averages closely (R² = 0.98).</li>
+      <li>Mileage matters most for newer bikes. Among 1–3 year-old bikes, the ones under 10k km keep <strong>93%</strong> of their value, compared with <strong>69%</strong> for bikes over 50k km. That’s a 23-point gap. For 4–6 year-old bikes, the gap shrinks to <strong>6 points</strong>.</li>
+      <li>My SQL mileage query (Q4) grouped bikes of all ages together, so it made mileage look more important than it is. High-mileage bikes tend to be older, and age explains much of the price drop.</li>
+    </ul>
+
+    <div class="charts">
+      <figure class="chart">
+        <figcaption>One depreciation rate fits the data</figcaption>
+        <div class="note">Dots: average value kept at each age · Line: fitted curve</div>
+        <svg viewBox="0 0 560 330" role="img" aria-label="Average value kept by age with a fitted exponential curve showing about 9% lost per year.">
+<line x1="58" x2="540" y1="278.0" y2="278.0" class="gl"/><text x="48" y="284.0" class="ax" text-anchor="end">0%</text>
+<line x1="58" x2="540" y1="214.0" y2="214.0" class="gl"/><text x="48" y="220.0" class="ax" text-anchor="end">25%</text>
+<line x1="58" x2="540" y1="150.0" y2="150.0" class="gl"/><text x="48" y="156.0" class="ax" text-anchor="end">50%</text>
+<line x1="58" x2="540" y1="86.0" y2="86.0" class="gl"/><text x="48" y="92.0" class="ax" text-anchor="end">75%</text>
+<line x1="58" x2="540" y1="22.0" y2="22.0" class="gl"/><text x="48" y="28.0" class="ax" text-anchor="end">100%</text>
+<text x="58.0" y="302" class="ax" text-anchor="middle">1</text>
+<text x="111.6" y="302" class="ax" text-anchor="middle">2</text>
+<text x="165.1" y="302" class="ax" text-anchor="middle">3</text>
+<text x="218.7" y="302" class="ax" text-anchor="middle">4</text>
+<text x="272.2" y="302" class="ax" text-anchor="middle">5</text>
+<text x="325.8" y="302" class="ax" text-anchor="middle">6</text>
+<text x="379.3" y="302" class="ax" text-anchor="middle">7</text>
+<text x="432.9" y="302" class="ax" text-anchor="middle">8</text>
+<text x="486.4" y="302" class="ax" text-anchor="middle">9</text>
+<text x="540.0" y="302" class="ax" text-anchor="middle">10</text>
+<text x="299.0" y="328" class="ax" text-anchor="middle">Age (years)</text>
+<path d="M58.0,36.6 L71.4,42.4 L84.8,48.0 L98.2,53.5 L111.6,58.8 L124.9,64.1 L138.3,69.2 L151.7,74.2 L165.1,79.0 L178.5,83.8 L191.9,88.4 L205.3,92.9 L218.7,97.3 L232.1,101.6 L245.4,105.9 L258.8,110.0 L272.2,114.0 L285.6,117.9 L299.0,121.7 L312.4,125.4 L325.8,129.1 L339.2,132.6 L352.6,136.1 L365.9,139.5 L379.3,142.8 L392.7,146.0 L406.1,149.2 L419.5,152.2 L432.9,155.2 L446.3,158.2 L459.7,161.0 L473.1,163.8 L486.4,166.5 L499.8,169.2 L513.2,171.8 L526.6,174.3 L540.0,176.8" class="fit"/>
+<circle cx="58.0" cy="28.9" r="5" class="pt"><title>Age 1: 97% (48 bikes)</title></circle>
+<circle cx="111.6" cy="57.3" r="5" class="pt"><title>Age 2: 86% (77 bikes)</title></circle>
+<circle cx="165.1" cy="81.3" r="5" class="pt"><title>Age 3: 77% (85 bikes)</title></circle>
+<circle cx="218.7" cy="107.9" r="5" class="pt"><title>Age 4: 66% (84 bikes)</title></circle>
+<circle cx="272.2" cy="114.0" r="5" class="pt"><title>Age 5: 64% (80 bikes)</title></circle>
+<circle cx="325.8" cy="122.4" r="5" class="pt"><title>Age 6: 61% (66 bikes)</title></circle>
+<circle cx="379.3" cy="141.8" r="5" class="pt"><title>Age 7: 53% (53 bikes)</title></circle>
+<circle cx="432.9" cy="157.6" r="5" class="pt"><title>Age 8: 47% (37 bikes)</title></circle>
+<circle cx="486.4" cy="172.5" r="5" class="pt"><title>Age 9: 41% (33 bikes)</title></circle>
+<circle cx="540.0" cy="170.9" r="5" class="pt"><title>Age 10: 42% (28 bikes)</title></circle>
+<text x="304.4" y="80.0" class="lab">−9% per year</text>
+</svg>
+      </figure>
+      <figure class="chart">
+        <figcaption>Value kept by age and mileage</figcaption>
+        <div class="note">Average value kept · * fewer than 15 bikes in that group</div>
+        <svg viewBox="0 0 560 330" role="img" aria-label="Heatmap of value kept by age band and mileage band. 1 to 3 year old bikes: 93% under 10k km down to 69% over 50k km. 4 to 6 years: 67% down to 61%.">
+<text x="172" y="30" class="ax" text-anchor="middle">&lt;10k km</text>
+<text x="278" y="30" class="ax" text-anchor="middle">10k–25k</text>
+<text x="382" y="30" class="ax" text-anchor="middle">25k–50k</text>
+<text x="488" y="30" class="ax" text-anchor="middle">50k+ km</text>
+<text x="108" y="87" class="cat" text-anchor="end">1–3 yrs</text>
+<rect x="122" y="46" width="101" height="70" rx="4" class="hm" style="opacity:0.96"><title>1–3 yrs, <10k km: 93% (81 bikes)</title></rect>
+<text x="172" y="83" class="hv on" text-anchor="middle">93%</text>
+<text x="172" y="103" class="hn on" text-anchor="middle">n=81</text>
+<rect x="227" y="46" width="101" height="70" rx="4" class="hm" style="opacity:0.79"><title>1–3 yrs, 10k–25k: 82% (83 bikes)</title></rect>
+<text x="278" y="83" class="hv on" text-anchor="middle">82%</text>
+<text x="278" y="103" class="hn on" text-anchor="middle">n=83</text>
+<rect x="332" y="46" width="101" height="70" rx="4" class="hm" style="opacity:0.70"><title>1–3 yrs, 25k–50k: 77% (39 bikes)</title></rect>
+<text x="382" y="83" class="hv on" text-anchor="middle">77%</text>
+<text x="382" y="103" class="hn on" text-anchor="middle">n=39</text>
+<rect x="437" y="46" width="101" height="70" rx="4" class="hm" style="opacity:0.57"><title>1–3 yrs, 50k+ km: 69% (7 bikes)</title></rect>
+<text x="488" y="83" class="hv on" text-anchor="middle">69%*</text>
+<text x="488" y="103" class="hn on" text-anchor="middle">n=7</text>
+<text x="108" y="161" class="cat" text-anchor="end">4–6 yrs</text>
+<rect x="122" y="120" width="101" height="70" rx="4" class="hm" style="opacity:0.53"><title>4–6 yrs, <10k km: 67% (25 bikes)</title></rect>
+<text x="172" y="157" class="hv" text-anchor="middle">67%</text>
+<text x="172" y="177" class="hn" text-anchor="middle">n=25</text>
+<rect x="227" y="120" width="101" height="70" rx="4" class="hm" style="opacity:0.49"><title>4–6 yrs, 10k–25k: 64% (77 bikes)</title></rect>
+<text x="278" y="157" class="hv" text-anchor="middle">64%</text>
+<text x="278" y="177" class="hn" text-anchor="middle">n=77</text>
+<rect x="332" y="120" width="101" height="70" rx="4" class="hm" style="opacity:0.48"><title>4–6 yrs, 25k–50k: 64% (95 bikes)</title></rect>
+<text x="382" y="157" class="hv" text-anchor="middle">64%</text>
+<text x="382" y="177" class="hn" text-anchor="middle">n=95</text>
+<rect x="437" y="120" width="101" height="70" rx="4" class="hm" style="opacity:0.44"><title>4–6 yrs, 50k+ km: 61% (33 bikes)</title></rect>
+<text x="488" y="157" class="hv" text-anchor="middle">61%</text>
+<text x="488" y="177" class="hn" text-anchor="middle">n=33</text>
+<text x="108" y="235" class="cat" text-anchor="end">7–10 yrs</text>
+<rect x="122" y="194" width="101" height="70" rx="4" class="hm" style="opacity:0.31"><title>7–10 yrs, <10k km: 54% (7 bikes)</title></rect>
+<text x="172" y="231" class="hv" text-anchor="middle">54%*</text>
+<text x="172" y="251" class="hn" text-anchor="middle">n=7</text>
+<rect x="227" y="194" width="101" height="70" rx="4" class="hm" style="opacity:0.30"><title>7–10 yrs, 10k–25k: 53% (30 bikes)</title></rect>
+<text x="278" y="231" class="hv" text-anchor="middle">53%</text>
+<text x="278" y="251" class="hn" text-anchor="middle">n=30</text>
+<rect x="332" y="194" width="101" height="70" rx="4" class="hm" style="opacity:0.17"><title>7–10 yrs, 25k–50k: 45% (63 bikes)</title></rect>
+<text x="382" y="231" class="hv" text-anchor="middle">45%</text>
+<text x="382" y="251" class="hn" text-anchor="middle">n=63</text>
+<rect x="437" y="194" width="101" height="70" rx="4" class="hm" style="opacity:0.15"><title>7–10 yrs, 50k+ km: 44% (51 bikes)</title></rect>
+<text x="488" y="231" class="hv" text-anchor="middle">44%</text>
+<text x="488" y="251" class="hn" text-anchor="middle">n=51</text>
+<text x="330" y="296" class="ax" text-anchor="middle">Mileage</text>
+</svg>
+      </figure>
+    </div>
+
+    <h3 class="small">How I built it</h3>
+    <ol class="method">
+      <li>Imported the 1,061 listings into an Excel Table and added calculated columns for brand, age, retention, mileage band and age band. I color-coded the headers so raw columns and calculated columns are easy to tell apart.</li>
+      <li>Added a data-quality flag that marks the 7 listings priced above 120% of the new price. I kept them in the data so the totals still match the SQL version.</li>
+      <li>Built summary tables with <code>COUNTIFS</code> and <code>AVERAGEIFS</code>, then fitted the depreciation curve with <code>LOGEST</code>.</li>
+      <li>Made the age × mileage table into a heatmap using a color scale, and used conditional formatting to mark groups with too few bikes to trust.</li>
+      <li>Built a price estimator. You pick a brand from a drop-down, enter a year and a new price, and it uses <code>INDEX</code>/<code>MATCH</code> and the fitted curve to estimate the asking price.</li>
+    </ol>
+
+    <h3 class="small">Key formulas</h3>
+    <details>
+<summary><span class="qid">F1</span><span class="qtitle">Pull the brand out of the model name</span><span class="qtag">IF, LEFT, FIND</span></summary>
+<pre><code>=<span class="t-f">IF</span>(<span class="t-f">LEFT</span>(A2,<span class="t-n">13</span>)=<span class="t-s">"Royal Enfield"</span>, <span class="t-s">"Royal Enfield"</span>,
+  <span class="t-f">IF</span>(<span class="t-f">LEFT</span>(A2,<span class="t-n">6</span>)=<span class="t-s">"Activa"</span>, <span class="t-s">"Honda"</span>,
+    <span class="t-f">LEFT</span>(A2, <span class="t-f">FIND</span>(<span class="t-s">" "</span>, A2&amp;<span class="t-s">" "</span>)-<span class="t-n">1</span>)))</code></pre>
+</details><details>
+<summary><span class="qid">F2</span><span class="qtitle">Average value kept at each age</span><span class="qtag">AVERAGEIFS</span></summary>
+<pre><code>=<span class="t-f">AVERAGEIFS</span>(Data!K:K, Data!I:I, B6, Data!J:J, <span class="t-s">"Yes"</span>)</code></pre>
+</details><details>
+<summary><span class="qid">F3</span><span class="qtitle">Fit one yearly depreciation rate</span><span class="qtag">LOGEST, LN</span></summary>
+<pre><code>b (yearly multiplier)   =<span class="t-f">INDEX</span>(<span class="t-f">LOGEST</span>(D6:D15, B6:B15), <span class="t-n">1</span>)
+a (starting level)      =<span class="t-f">INDEX</span>(<span class="t-f">LOGEST</span>(D6:D15, B6:B15), <span class="t-n">2</span>)
+Value lost per year     =<span class="t-n">1</span> - b
+Years until worth half  =<span class="t-f">LN</span>(<span class="t-n">0.5</span> / a) / <span class="t-f">LN</span>(b)</code></pre>
+</details><details>
+<summary><span class="qid">F4</span><span class="qtitle">Estimate a used price</span><span class="qtag">INDEX / MATCH, data validation</span></summary>
+<pre><code>Brand factor    =<span class="t-f">IFERROR</span>(<span class="t-f">INDEX</span>(Brands!E9:E14, <span class="t-f">MATCH</span>(C6, Brands!B9:B14, <span class="t-n">0</span>)), <span class="t-n">1</span>)
+Est. retention  =<span class="t-f">MIN</span>(a * b^age * brand_factor, <span class="t-n">1</span>)
+Est. price      =<span class="t-f">ROUND</span>(new_price * est_retention, -<span class="t-n">2</span>)</code></pre>
+</details>
+
+    <h3 class="small">Limitations</h3>
+    <ul class="limits">
+      <li>This uses the same data as the SQL project, so the same limits apply: these are asking prices, and the “new price” is today’s showroom price.</li>
+      <li>Some groups in the heatmap are small (marked *), and the estimator doesn’t account for condition or city. Treat its results as rough guides.</li>
+    </ul>
+  </section>
+
   <section id="resume">
     <h2>Resume</h2>
 
@@ -302,7 +448,7 @@ footer{margin-top:56px;padding-top:16px;border-top:1px solid var(--border);font-
 
     <h3 class="group">Skills</h3>
     <div class="skills">
-      <div><b>Technical</b><p>Python, SQL, PostgreSQL, FastAPI, R, Tableau, HTML/CSS, Git</p></div>
+      <div><b>Technical</b><p>Python, SQL, PostgreSQL, Excel, FastAPI, R, Tableau, HTML/CSS, Git</p></div>
       <div><b>Interests</b><p>Data analysis, UX research, backend development</p></div>
       <div><b>Languages</b><p>English, Vietnamese</p></div>
     </div>
